@@ -1,0 +1,2732 @@
+{
+  "uid": "grupo7-centroamerica",
+  "title": "Fundamentos Socioeconómicos – Honduras vs Estados Unidos (Grupo 7)",
+  "description": "Proyecto integrador: dashboard analítico con Rocky Linux y Grafana.",
+  "tags": [
+    "grupo7",
+    "honduras",
+    "socioeconomico"
+  ],
+  "timezone": "utc",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "1980-01-01T00:00:00.000Z",
+    "to": "2025-12-31T23:59:59.000Z"
+  },
+  "timepicker": {},
+  "refresh": "",
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Resumen Honduras (último dato disponible)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "PIB Honduras",
+      "description": "PIB en USD corrientes. Fuente: Banco Mundial (WDI).",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "PIB Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NY.GDP.MKTP.CD' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1F6FB2"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "IDH Honduras",
+      "description": "Índice de Desarrollo Humano (0-1). Fuente: PNUD.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "IDH Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'HDI' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1F6FB2"
+          },
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Usuarios de Internet",
+      "description": "% de la población que usa Internet. Fuente: Banco Mundial / UIT.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Usuarios de Internet",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'IT.NET.USER.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1F6FB2"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Acceso a electricidad",
+      "description": "% de la población con acceso a electricidad. Fuente: Banco Mundial.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Acceso a electricidad",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'EG.ELC.ACCS.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#1F6FB2"
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "orientation": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Indicadores económicos",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 6
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "PIB (USD corrientes) – Honduras vs Estados Unidos",
+      "description": "Escala logarítmica para comparar economías de tamaño muy distinto.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NY.GDP.MKTP.CD' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Estados Unidos",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NY.GDP.MKTP.CD' && pais == 'Estados Unidos' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true,
+            "scaleDistribution": {
+              "type": "log",
+              "log": 10
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Honduras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F6FB2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estados Unidos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E0752D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Composición del PIB de Honduras por sector (% del PIB)",
+      "description": "Valor agregado por sector como % del PIB (barras apiladas).",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Agricultura",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.AGR.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Industria",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.IND.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Servicios",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.SRV.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 2,
+            "fillOpacity": 85,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Agricultura"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Industria"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8F3BB8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Servicios"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3274D9"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "piechart",
+      "title": "Composición del PIB de Honduras – último año",
+      "description": "Participación de cada sector en el último año con dato.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Agricultura",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.AGR.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Industria",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.IND.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Servicios",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NV.SRV.TOTL.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Agricultura"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Industria"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8F3BB8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Servicios"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3274D9"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "pieType": "donut",
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Exportaciones vs Importaciones de Honduras (USD)",
+      "description": "Bienes y servicios, USD corrientes.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 16,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Exportaciones",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NE.EXP.GNFS.CD' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Importaciones",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'NE.IMP.GNFS.CD' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Exportaciones"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Importaciones"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E02F44"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Balanza comercial de Honduras (USD)",
+      "description": "Exportaciones − importaciones. Rojo = déficit, verde = superávit.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Balanza comercial",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'TRADE_BALANCE' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 2,
+            "fillOpacity": 90,
+            "showPoints": "never",
+            "spanNulls": true,
+            "gradientMode": "scheme"
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "row",
+      "title": "Desarrollo humano y demografía",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 25
+      },
+      "panels": []
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Evolución del IDH – Honduras vs Estados Unidos",
+      "description": "Índice de Desarrollo Humano (salud, educación e ingreso). Bandas: bajo < 0.55, medio < 0.70, alto < 0.80, muy alto ≥ 0.80.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'HDI' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Estados Unidos",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'HDI' && pais == 'Estados Unidos' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "area"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 3,
+          "min": 0.4,
+          "max": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "rgba(224,47,68,0.08)",
+                "value": null
+              },
+              {
+                "color": "rgba(255,152,48,0.08)",
+                "value": 0.55
+              },
+              {
+                "color": "rgba(250,222,42,0.08)",
+                "value": 0.7
+              },
+              {
+                "color": "rgba(86,166,75,0.08)",
+                "value": 0.8
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Honduras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F6FB2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estados Unidos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E0752D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "barchart",
+      "title": "Población por departamento – Honduras (EPHPM 2023)",
+      "description": "Población estimada por departamento. Fuente: INE, EPHPM 2023.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "area_geografica",
+              "text": "Departamento",
+              "type": "string"
+            },
+            {
+              "selector": "valor",
+              "text": "Población",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'POP_DEPT' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Población",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "continuous-BlPu"
+          },
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "Departamento",
+        "showValue": "auto",
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "colorByField": "Población",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "xTickLabelRotation": 0
+      }
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Tabla de población por departamento",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "area_geografica",
+              "text": "Departamento",
+              "type": "string"
+            },
+            {
+              "selector": "valor",
+              "text": "Población",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'POP_DEPT' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Población",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Población"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "gauge",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "continuous-BlPu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "footer": {
+          "show": true,
+          "reducer": [
+            "sum"
+          ],
+          "fields": [
+            "Población"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "Infraestructura y servicios",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "panels": []
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Cobertura de energía eléctrica en Honduras (% población)",
+      "description": "Acceso a electricidad: total, urbano y rural. Fuente: Banco Mundial.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Total",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'EG.ELC.ACCS.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Urbana",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'EG.ELC.ACCS.UR.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Rural",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'EG.ELC.ACCS.RU.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "max": 100
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3274D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Urbana"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rural"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Penetración de Internet – Honduras vs Estados Unidos",
+      "description": "Personas que usan Internet (% de la población). Fuente: Banco Mundial / UIT.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 45,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'IT.NET.USER.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Estados Unidos",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'IT.NET.USER.ZS' && pais == 'Estados Unidos' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "max": 100
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Honduras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F6FB2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estados Unidos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E0752D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Gasto público en salud (% del PIB)",
+      "description": "Gasto doméstico del gobierno general en salud. Fuente: Banco Mundial / OMS.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 54,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'SH.XPD.GHED.GD.ZS' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Estados Unidos",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'SH.XPD.GHED.GD.ZS' && pais == 'Estados Unidos' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Honduras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F6FB2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estados Unidos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E0752D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Índice de cobertura universal de salud (0-100)",
+      "description": "UHC service coverage index. Fuente: OMS / Banco Mundial.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "grupo7-csv"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 54,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Honduras",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'SH_UHC_SCI' && pais == 'Honduras' && estado == 'Disponible'",
+          "filters": []
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "grupo7-csv"
+          },
+          "type": "csv",
+          "source": "url",
+          "parser": "backend",
+          "format": "table",
+          "url": "http://localhost:3000/public/datos/grupo7.csv",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "",
+          "columns": [
+            {
+              "selector": "anio",
+              "text": "Año",
+              "type": "timestamp",
+              "timestampFormat": "2006"
+            },
+            {
+              "selector": "valor",
+              "text": "Estados Unidos",
+              "type": "number"
+            },
+            {
+              "selector": "codigo_indicador",
+              "text": "codigo_indicador",
+              "type": "string"
+            },
+            {
+              "selector": "pais",
+              "text": "pais",
+              "type": "string"
+            },
+            {
+              "selector": "estado",
+              "text": "estado",
+              "type": "string"
+            }
+          ],
+          "filterExpression": "codigo_indicador == 'SH_UHC_SCI' && pais == 'Estados Unidos' && estado == 'Disponible'",
+          "filters": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "codigo_indicador": true,
+              "pais": true,
+              "estado": true
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never",
+            "spanNulls": true
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "max": 100
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Honduras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F6FB2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estados Unidos"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E0752D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "type": "text",
+      "title": "Fuentes de datos",
+      "gridPos": {
+        "x": 0,
+        "y": 63,
+        "w": 24,
+        "h": 4
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**Fuentes:** Banco Mundial – World Development Indicators (PIB, comercio, composición, electricidad, Internet, salud) · PNUD – Informe de Desarrollo Humano (IDH) · INE Honduras – EPHPM 2023 (población por departamento).\n\nDatos: `Grupo7_Estadisticas_1980_2025_COMPLETO.csv` (Honduras vs Estados Unidos, 1980–2025), leídos con el plugin **Infinity**. Los años sin dato publicado se omiten."
+      }
+    }
+  ]
+}
