@@ -163,9 +163,44 @@ configurar_grafana() {
         ok "Puerto ${GRAFANA_PORT} permitido en SELinux"
     fi
 
+    # El primer arranque de Grafana (migraciones de la base de datos) puede
+    # superar los 90 s que systemd espera por defecto en una máquina virtual.
+    mkdir -p /etc/systemd/system/grafana-server.service.d
+    cat > /etc/systemd/system/grafana-server.service.d/10-timeout.conf <<'EOF'
+[Service]
+TimeoutStartSec=600
+EOF
+    ok "Tiempo máximo de arranque del servicio ampliado a 10 minutos"
+
+    # grafana-cli se ejecuta como root: devolver la propiedad al usuario grafana
+    chown -R grafana:grafana /var/lib/grafana /var/log/grafana
+
     systemctl daemon-reload
-    systemctl enable --now grafana-server >>"$LOG_FILE" 2>&1
+    systemctl enable grafana-server >>"$LOG_FILE" 2>&1
+    iniciar_grafana restart
     ok "Servicio grafana-server habilitado e iniciado"
+}
+
+# Inicia/reinicia Grafana sin que un timeout de systemd aborte el script y
+# espera hasta que la API responda (máximo 10 minutos).
+iniciar_grafana() {
+    local accion="${1:-restart}" base="http://localhost:${GRAFANA_PORT}" i
+    echo "  ... ${accion} de grafana-server (el primer arranque puede tardar varios minutos)"
+    systemctl reset-failed grafana-server >/dev/null 2>&1 || true
+    systemctl "$accion" grafana-server >>"$LOG_FILE" 2>&1 \
+        || aviso "systemctl ${accion} devolvió error; se esperará a que Grafana responda"
+    for i in $(seq 1 120); do
+        curl -fsS "${base}/api/health" >/dev/null 2>&1 && return 0
+        # Si el proceso murió, intentar arrancarlo de nuevo
+        local estado
+        estado="$(systemctl show -p ActiveState --value grafana-server 2>/dev/null || true)"
+        if [[ "$estado" != "active" && "$estado" != "activating" ]]; then
+            systemctl reset-failed grafana-server >/dev/null 2>&1 || true
+            systemctl start grafana-server >>"$LOG_FILE" 2>&1 || true
+        fi
+        sleep 5
+    done
+    error "Grafana no respondió en ${base} tras 10 minutos. Revise: journalctl -u grafana-server -n 80"
 }
 
 # ----------------------------- 5. CSV ----------------------------------------
@@ -251,15 +286,10 @@ EOF
 # ----------------------------- 8. Verificación -------------------------------
 reiniciar_y_verificar() {
     paso "8/8 Reiniciando Grafana y verificando"
-    systemctl restart grafana-server
+    chown -R grafana:grafana /var/lib/grafana
+    iniciar_grafana restart
 
-    local base="http://localhost:${GRAFANA_PORT}" i
-    for i in $(seq 1 30); do
-        curl -fsS "${base}/api/health" >/dev/null 2>&1 && break
-        sleep 2
-    done
-    curl -fsS "${base}/api/health" >/dev/null 2>&1 \
-        || error "Grafana no respondió en ${base}. Revise: journalctl -u grafana-server"
+    local base="http://localhost:${GRAFANA_PORT}"
     ok "Grafana responde en ${base}"
 
     if [[ -n "$ADMIN_PASSWORD" ]]; then
